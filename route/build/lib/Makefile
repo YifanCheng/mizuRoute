@@ -20,6 +20,9 @@ MPIINC_PATHLIST  = $(CPATH)
 INCLDIR      = -I.
 CMAKE_OPTS   =
 
+CPPDEFS += -DLONGLONG_IS_SIZE_T
+INCLDIR += -I/usr/lib/x86_64-linux-gnu/openmpi/include
+
 all: $(PIO2DIR)
 
 $(PIO2DIR):
@@ -52,7 +55,16 @@ CMAKE_OPTS += -Wno-dev -D CMAKE_Fortran_FLAGS:STRING="$(FLAGS) $(CPPDEFS) $(INCL
               -D PIO_ENABLE_TESTS:BOOL=OFF \
               -D CMAKE_INSTALL_PREFIX:PATH=$(PIOLIBDIR) \
               -D PIO_ENABLE_TIMING:BOOL=$(PIO_ENABLE_TIMING) \
-              -D USER_CMAKE_MODULE_PATH:LIST="$(PIO2DIR)/cmake"
+              -D USER_CMAKE_MODULE_PATH:LIST="$(PIO2DIR)/cmake" \
+              -D NetCDF_C_INCLUDE_DIR=/usr/include \
+              -D NetCDF_C_LIBRARIES=/usr/lib/x86_64-linux-gnu/libnetcdf.so \
+              -D NetCDF_Fortran_LIBRARIES=/usr/lib/x86_64-linux-gnu/libnetcdff.so \
+              -D NetCDF_C_FOUND=TRUE \
+              -D CMAKE_Fortran_COMPILER=mpif90
+
+#               -D PnetCDF_C_FOUND=TRUE \
+#               -D PnetCDF_INCLUDE_DIR=/usr/include \
+#               -D PnetCDF_C_LIBRARIES=/usr/lib/x86_64-linux-gnu/libpnetcdf.so \
 
 # Allow for separate installations of the NetCDF C and Fortran libraries
 ifdef NCDF_PATH

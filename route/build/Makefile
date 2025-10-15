@@ -10,14 +10,14 @@
 # User configure part
 #========================================================================
 # Define fortran compiler - gnu, intel, nvidia, cray
-FC  =
+FC  =gnu
 
 # Define the compiler exe
 # For MPI use, mpifort, mpif77, mpif90, mpif08
-FC_EXE =
+FC_EXE =mpif90
 
 # Define the executable
-EXE =
+EXE =route_runoff
 
 # Define optional setting
 # fast:      Enables optimizations
@@ -44,12 +44,12 @@ PIO_FILESYSTEM_HINTS = gpfs
 # Define core directory below which everything resides
 # parent directory of the 'build' directory
 # do not put space at the end of path
-F_MASTER =
+F_MASTER =/workspaces/mizuRoute/route/
 
 # Define the NetCDF libraries and path to include files
-NCDF_PATH =
-NCDF_C_PATH =
-NCDF_FORTRAN_PATH =
+NCDF_PATH =/usr
+NCDF_C_PATH =/usr
+NCDF_FORTRAN_PATH =/usr
 PNETCDF_PATH =
 PIO_PATH=        # NCAR HPC-> $(PIO)
 
@@ -296,7 +296,7 @@ cleanpiolib:
 # compile
 compile: $(EXTLIBS)
 	$(FC_EXE) $(FLAGS) $(EXTINCLUDES) $(MODSUB) $(DRIVER) \
-	$(LIBNETCDF) $(INCNETCDF) $(LDFLAGS) -o $(EXE)
+	$(LIBNETCDF) $(INCNETCDF) $(LDFLAGS) -lnetcdff -lnetcdf -o $(EXE)
 	@echo "Succesfully compiled"
 
 # Remove object files
